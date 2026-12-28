@@ -62,7 +62,10 @@ export default function Home() {
       const rect = stage.getBoundingClientRect();
       const triggerLine = window.innerHeight * 0.52;
       const usableRange = Math.max(1, rect.height - window.innerHeight * 0.52);
-      const progress = Math.max(0, Math.min(1, (triggerLine - rect.top) / usableRange));
+      const progress = Math.max(
+        0,
+        Math.min(1, (triggerLine - rect.top) / usableRange),
+      );
       const nextStep = Math.min(6, Math.floor(progress * 7));
       setBuildStep(nextStep);
       setBuildProgress(progress);
@@ -220,18 +223,47 @@ export default function Home() {
       >
         <div className="code-preview-header" data-reveal>
           <p className="eyebrow">NIZXCORE / Live build</p>
-          <span>0{buildStep + 1} / 07 · {["Navbar", "Card", "Theme", "Image", "Name", "Details", "Action"][buildStep]}</span>
+          <span>
+            0{buildStep + 1} / 07 ·{" "}
+            {
+              ["Navbar", "Card", "Theme", "Image", "Name", "Details", "Action"][
+                buildStep
+              ]
+            }
+          </span>
         </div>
         <div className="code-preview-stage" data-reveal>
           <div className="code-panel">
             <div className="code-panel-bar">
-              <span><i /><i /><i /></span>
+              <span>
+                <i />
+                <i />
+                <i />
+              </span>
               <b>booking_screen.dart</b>
             </div>
-            <pre aria-label="Flutter code writing as you scroll"><code>{fullBuildCode.slice(0, visibleCodeLength)}</code></pre>
+            <pre aria-label="Flutter code writing as you scroll">
+              <code>{fullBuildCode.slice(0, visibleCodeLength)}</code>
+            </pre>
             <div className="code-progress">
-              <span style={{ background: `linear-gradient(90deg, var(--accent) ${buildProgress * 100}%, rgba(241,239,232,.12) ${buildProgress * 100}%)` }} />
-              <b>{["Building navbar", "Creating card", "Applying theme", "Loading image", "Adding name", "Adding stay details", "Adding action"][buildStep]}</b>
+              <span
+                style={{
+                  background: `linear-gradient(90deg, var(--accent) ${buildProgress * 100}%, rgba(241,239,232,.12) ${buildProgress * 100}%)`,
+                }}
+              />
+              <b>
+                {
+                  [
+                    "Building navbar",
+                    "Creating card",
+                    "Applying theme",
+                    "Loading image",
+                    "Adding name",
+                    "Adding stay details",
+                    "Adding action",
+                  ][buildStep]
+                }
+              </b>
             </div>
           </div>
 
@@ -239,7 +271,10 @@ export default function Home() {
             <span />
           </div>
 
-          <div className={`phone-preview phone-phase-${buildStep}`} aria-label="Mobile app preview">
+          <div
+            className={`phone-preview phone-phase-${buildStep}`}
+            aria-label="Mobile app preview"
+          >
             <div className="phone-speaker" />
             <div className="phone-screen">
               <div className="phone-status">
@@ -254,7 +289,9 @@ export default function Home() {
                 </div>
               )}
               {buildStep >= 1 && (
-                <div className={`phone-stay-card phone-card-phase-${buildStep}`}>
+                <div
+                  className={`phone-stay-card phone-card-phase-${buildStep}`}
+                >
                   {buildStep >= 3 && (
                     <div className="phone-hotel-image">
                       <span className="hotel-image-placeholder" />
@@ -270,13 +307,26 @@ export default function Home() {
               )}
               {buildStep >= 5 && (
                 <div className="hotel-details phone-ui-item" data-order="6">
-                  <div><span>Check in</span><strong>18 Oct</strong></div>
-                  <div><span>Stay</span><strong>3 nights</strong></div>
-                  <div><span>Guests</span><strong>2 adults</strong></div>
+                  <div>
+                    <span>Check in</span>
+                    <strong>18 Oct</strong>
+                  </div>
+                  <div>
+                    <span>Stay</span>
+                    <strong>3 nights</strong>
+                  </div>
+                  <div>
+                    <span>Guests</span>
+                    <strong>2 adults</strong>
+                  </div>
                 </div>
               )}
               {buildStep >= 6 && (
-                <button type="button" className="phone-primary phone-ui-item" data-order="7">
+                <button
+                  type="button"
+                  className="phone-primary phone-ui-item"
+                  data-order="7"
+                >
                   Reserve your stay
                 </button>
               )}
@@ -401,7 +451,10 @@ export default function Home() {
                   {label}
                 </span>
               </div>
-              <div className={`service-illustration service-illustration-${number}`} aria-hidden="true">
+              <div
+                className={`service-illustration service-illustration-${number}`}
+                aria-hidden="true"
+              >
                 {number === "01" && (
                   <svg viewBox="0 0 180 125" fill="none">
                     <rect x="13" y="12" width="154" height="101" rx="8" />
@@ -527,11 +580,7 @@ export default function Home() {
             <span>GitHub</span>
             <b>↗</b>
           </a>
-          <a
-            href="https://wa.me/919798425933"
-            target="_blank"
-            rel="noreferrer"
-          >
+          <a href="https://wa.me/919798425933" target="_blank" rel="noreferrer">
             <span>WhatsApp</span>
             <b>↗</b>
           </a>
