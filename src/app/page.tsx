@@ -348,39 +348,34 @@ export default function Home() {
               "01",
               "Kardo",
               "Badminton tournament platform",
-              "MERN · Payments · Push",
+              "https://kardo-app.com/",
             ],
             [
               "02",
               "Eisaku",
               "Logistics management system",
-              "RBAC · Tracking · APIs",
+              "https://eisaku.co.in/",
             ],
-            [
-              "03",
-              "OnHousing",
-              "Multi-service booking app",
-              "Flutter · GetX · Payments",
-            ],
+            ["03", "OnHousing", "Multi-service booking app", ""],
             [
               "04",
               "Crosswind",
               "Kids learning platform",
-              "Flutter · Subscriptions",
+              "https://crosswindeducation.com/",
             ],
             [
               "05",
               "BookingRoute",
               "Hotel booking system",
-              "Flutter · GetX · APIs",
+              "https://bookingroute.com/",
             ],
             [
               "06",
               "Rivago Infotech",
               "Recruitment platform",
-              "Next.js · REST · RBAC",
+              "https://www.rivagoinfotech.com/",
             ],
-          ].map(([number, title, category, visual]) => (
+          ].map(([number, title, category, url]) => (
             <article
               className="project-card"
               key={number}
@@ -390,13 +385,220 @@ export default function Home() {
             >
               <div className="project-visual">
                 <span className="project-number">{number}</span>
-                <span
-                  className={`visual-art visual-art-${number}`}
-                  aria-hidden="true"
-                >
-                  <i>{visual}</i>
-                </span>
-                <span className="view-project">View project ↗</span>
+                <div className="project-browser" aria-hidden="true">
+                  <div className="browser-bar">
+                    <span className="browser-dots">
+                      <i />
+                      <i />
+                      <i />
+                    </span>
+                    <span className="browser-domain">
+                      {number === "02"
+                        ? "eisaku.co.in"
+                        : number === "04"
+                          ? "crosswindeducation.com"
+                          : number === "06"
+                            ? "rivagoinfotech.com"
+                            : "nizx.product"}
+                    </span>
+                  </div>
+                  <div className="browser-screen">
+                    {number === "02" && (
+                      <>
+                        <div className="preview-nav">
+                          <strong>EISAKU</strong>
+                          <span>
+                            Services&nbsp;&nbsp; About&nbsp;&nbsp; Contact
+                          </span>
+                        </div>
+                        <div className="preview-copy">
+                          <small>LOGISTICS, MADE SIMPLE</small>
+                          <strong>
+                            Diversified solutions.
+                            <br />
+                            Simplified logistics.
+                          </strong>
+                        </div>
+                        <span className="preview-cta">Get a quote</span>
+                      </>
+                    )}
+                    {number === "04" && (
+                      <>
+                        <div className="preview-nav crosswind-nav">
+                          <strong>CROSSWIND</strong>
+                          <span>
+                            Courses&nbsp;&nbsp; Events&nbsp;&nbsp; Franchise
+                          </span>
+                        </div>
+                        <div className="crosswind-preview">
+                          <small>LEARN. GROW. EXCEL.</small>
+                          <strong>
+                            Make every mind
+                            <br />a genius.
+                          </strong>
+                        </div>
+                        <div className="preview-course-cards">
+                          <i />
+                          <i />
+                          <i />
+                        </div>
+                      </>
+                    )}
+                    {number === "06" && (
+                      <>
+                        <div className="preview-nav rivago-nav">
+                          <strong>RIVAGO</strong>
+                          <span>
+                            Talent&nbsp;&nbsp; Services&nbsp;&nbsp; Jobs
+                          </span>
+                        </div>
+                        <div className="rivago-preview">
+                          <small>GLOBAL TALENT SOLUTIONS</small>
+                          <strong>
+                            Talent solutions,
+                            <br />
+                            easily accessible.
+                          </strong>
+                        </div>
+                        <div className="talent-orb">
+                          <i />
+                          <i />
+                          <i />
+                          <i />
+                          <i />
+                        </div>
+                      </>
+                    )}
+                    {["01", "03", "05"].includes(number) && (
+                      <>
+                        {number === "01" && (
+                          <div className="kardo-preview">
+                            <div className="kardo-score">
+                              <span>COURT 03 · LIVE</span>
+                              <strong>
+                                21 <i>:</i> 18
+                              </strong>
+                              <small>
+                                R. KUMAR <b>VS</b> A. SINGH
+                              </small>
+                            </div>
+                            <div className="kardo-court">
+                              <span />
+                              <i />
+                              <b />
+                              <em />
+                            </div>
+                          </div>
+                        )}
+                        {number === "03" && (
+                          <div className="housing-preview">
+                            <div className="housing-brand">
+                              <strong>OnHousing</strong>
+                              <span>One app. Every journey.</span>
+                            </div>
+                            <div className="housing-photo housing-photo-main">
+                              <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M3 20V8l9-5 9 5v12M7 20v-7h10v7M7 13h10M12 3v17" />
+                              </svg>
+                              <span>Hotel stay</span>
+                            </div>
+                            <div className="housing-photo housing-photo-cab">
+                              <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M5 16l2-6h10l2 6M3 16h18v3H3v-3ZM7 19v2M17 19v2M7 10l2-3h6l2 3" />
+                              </svg>
+                              <span>Cab</span>
+                            </div>
+                            <div className="housing-photo housing-photo-bus">
+                              <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <rect
+                                  x="4"
+                                  y="3"
+                                  width="16"
+                                  height="14"
+                                  rx="3"
+                                />
+                                <path d="M4 9h16M9 17v4M15 17v4M7 13h2M15 13h2" />
+                              </svg>
+                              <span>Bus</span>
+                            </div>
+                            <div className="housing-service-strip">
+                              <span>
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                  <path d="M3 18l6-10 4 6 3-4 5 8H3Z" />
+                                </svg>
+                                Land
+                              </span>
+                              <span>
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                  <path d="M4 20V7l8-4 8 4v13M8 20v-6h8v6M8 10h8" />
+                                </svg>
+                                Hotel
+                              </span>
+                              <span>
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                  <path d="M5 16l2-6h10l2 6M3 16h18v3H3v-3ZM7 19v2M17 19v2" />
+                                </svg>
+                                Cab
+                              </span>
+                              <span>
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                  <path d="M4 9h16l-1 11H5L4 9ZM8 9V6a4 4 0 0 1 8 0v3" />
+                                </svg>
+                                Shop
+                              </span>
+                              <span>
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                  <rect
+                                    x="4"
+                                    y="3"
+                                    width="16"
+                                    height="14"
+                                    rx="3"
+                                  />
+                                  <path d="M4 9h16M9 17v4M15 17v4" />
+                                </svg>
+                                Bus
+                              </span>
+                            </div>
+                          </div>
+                        )}
+                        {number === "05" && (
+                          <div className="booking-preview">
+                            <div className="booking-topline">
+                              <strong>BOOKINGROUTE</strong>
+                              <span>☰</span>
+                            </div>
+                            <div className="booking-destination">
+                              <div className="destination-image" />
+                              <div className="destination-copy">
+                                <small>EXPLORE THE EAST</small>
+                                <strong>Bishnupur</strong>
+                                <span>Culture · Nature · Heritage</span>
+                              </div>
+                            </div>
+                            <div className="booking-search">
+                              <span>Check-in</span>
+                              <span>Guests</span>
+                              <b>Explore</b>
+                            </div>
+                          </div>
+                        )}
+                      </>
+                    )}
+                  </div>
+                </div>
+                {url ? (
+                  <a
+                    className="view-project"
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Visit live project ↗
+                  </a>
+                ) : (
+                  <span className="view-project">Project case study</span>
+                )}
               </div>
               <div className="project-meta">
                 <h2>{title}</h2>
